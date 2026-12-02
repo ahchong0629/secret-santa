@@ -332,7 +332,7 @@ async function reveal(){
     else if(!t.seal){err.textContent="You joined after the draw. Ask the organizer to re-draw.";}
     else{let priv;try{priv=await unwrapPriv(t.wrap,w)}catch(x){priv=null}
       if(!priv)err.textContent="That secret word doesn't open it. Check the spelling (capitals don't matter).";
-      else{const r=await openSeal(priv,t.seal);S.rev={me:t.name,name:r.name,hint:r.hint};if(!S.me||S.me.email!==email){S.me={id:t.id,name:t.name,email};store.set("santa_me",S.me)}render();return}}
+      else{const r=await openSeal(priv,t.seal);let hint=r.hint;try{const hs=await rpc("santa_hints");if(hs&&hs[r.to])hint=hs[r.to]}catch(x){}S.rev={me:t.name,name:r.name,hint};if(!S.me||S.me.email!==email){S.me={id:t.id,name:t.name,email};store.set("santa_me",S.me)}render();return}}
   }catch(e){err.textContent="Couldn't reach the hat. Please try again."}
   btn.disabled=false;btn.textContent="Unwrap my name";
 }
